@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#000000">
+
+    <LinearLayout android:id="@+id/dp_boot_screen"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="16dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView android:id="@+id/dp_boot_title"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"
+                android:typeface="monospace"/>
+            <com.deskpod.core.main.DpLogoView
+                android:layout_width="40dp" android:layout_height="40dp"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/dp_boot_post"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:paddingTop="8dp" android:textColor="#C0C0C0" android:textSize="13sp"
+            android:typeface="monospace"/>
+
+        <LinearLayout android:id="@+id/dp_boot_hints"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView android:id="@+id/dp_boot_del"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="48dp" android:gravity="center_vertical"
+                android:text="Press DEL to enter SETUP"
+                android:textColor="#FFFFFF" android:textSize="13sp" android:typeface="monospace"/>
+            <TextView android:id="@+id/dp_boot_menu_btn"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:minHeight="48dp" android:gravity="center_vertical|right"
+                android:text="Press F12 for Boot Menu"
+                android:textColor="#FFFFFF" android:textSize="13sp" android:typeface="monospace"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/dp_boot_menu"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#0000A8" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:minWidth="360dp"
+            android:orientation="vertical" android:padding="16dp"
+            android:background="@drawable/dp_boot_box">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:paddingBottom="10dp"
+                android:text="Please select boot device:"
+                android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold"
+                android:typeface="monospace"/>
+            <LinearLayout android:id="@+id/dp_boot_menu_list"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="12dp"
+                android:text="Up/Down to move, ENTER or tap to boot, ESC for default"
+                android:textColor="#C0C0C0" android:textSize="11sp" android:typeface="monospace"/>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

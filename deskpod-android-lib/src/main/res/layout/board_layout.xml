@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<LinearLayout android:id="@+id/cpusectionl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.DeskPod.Card" android:layout_marginTop="12dp" xmlns:android="http://schemas.android.com/apk/res/android">
+ <LinearLayout android:id="@+id/cpusectionheaderl" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+  <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+  <TextView android:id="@+id/cpusectionStr" android:text="Computer (CPU and memory)" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Card"/>
+  <TextView android:id="@+id/cpusectionsummaryStr" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Caption"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/cpusectionDetails" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:id="@+id/machinetypel" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/machinetypeStr" android:text="Machine Type:" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/machinetypeval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/cpul" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/cpuStr" android:text="CPU Model: " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/cpuval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/cpunuml" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <TextView android:id="@+id/cpunumStr" android:text="CPU Cores: " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/cpunumval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/rammeml" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <TextView android:id="@+id/rammemStr" android:text="RAM Memory (MB) " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/rammemval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/accell" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+   <LinearLayout android:id="@+id/mttcgl" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+    <TextView android:id="@+id/enablemttcgstr" android:text="Enable  MTTCG" android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+    <CheckBox android:id="@+id/enablemttcgval" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   </LinearLayout>
+   <LinearLayout android:id="@+id/kvml" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+    <TextView android:id="@+id/enablekvmstr" android:text="Enable KVM" android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+    <CheckBox android:id="@+id/enablekvmval" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   </LinearLayout>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/timersl" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+   <LinearLayout android:id="@+id/hpetl" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+    <TextView android:id="@+id/hpetStr" android:text="Disable HPET" android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+    <CheckBox android:id="@+id/hpetval" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   </LinearLayout>
+   <LinearLayout android:id="@+id/tscl" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+    <TextView android:id="@+id/tscStr" android:text="Disable TSC" android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+    <CheckBox android:id="@+id/tscval" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   </LinearLayout>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/othersl" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+   <LinearLayout android:id="@+id/acpil" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+    <TextView android:id="@+id/acpiStr" android:text="Disable ACPI" android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+    <CheckBox android:id="@+id/acpival" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   </LinearLayout>
+  </LinearLayout>
+ </LinearLayout>
+</LinearLayout>

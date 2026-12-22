@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<LinearLayout android:id="@+id/graphicssectionl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.DeskPod.Card" android:layout_marginTop="12dp" xmlns:android="http://schemas.android.com/apk/res/android">
+ <LinearLayout android:id="@+id/graphicsheaderl" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+  <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+  <TextView android:id="@+id/graphicssectionStr" android:text="Graphics" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Card"/>
+  <TextView android:id="@+id/graphicssectionsummaryStr" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Caption"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/graphicssectionDetails" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:id="@+id/vgacfgl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/vgacfgStr" android:text="Video Display: " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/vgacfgval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+ </LinearLayout>
+</LinearLayout>

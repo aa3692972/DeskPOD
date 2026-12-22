@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<LinearLayout android:id="@+id/machinel" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" xmlns:android="http://schemas.android.com/apk/res/android">
+ <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+ <TextView android:id="@+id/machineStr" android:text="@string/machineHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+ <Spinner android:id="@+id/machineval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<dimen name="dp_gap">16dp</dimen>
+<dimen name="dp_screen">20dp</dimen>
+<dimen name="dp_radius_button">16dp</dimen>
+<dimen name="dp_radius_card">20dp</dimen>
+<dimen name="dp_radius_sheet">28dp</dimen>
+<dimen name="dp_touch">56dp</dimen>
+<dimen name="dp_text_title">32sp</dimen>
+<dimen name="dp_text_card">19sp</dimen>
+<dimen name="dp_text_body">16sp</dimen>
+<dimen name="dp_text_caption">14sp</dimen>
+</resources>

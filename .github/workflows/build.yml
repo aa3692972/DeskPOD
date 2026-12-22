@@ -1,0 +1,153 @@
+# DeskPod cloud build: compiles QEMU + the Android app on GitHub's free Linux machine.
+# Starts by itself on every push, or by hand: Actions tab -> "Build DeskPod APK" -> "Run workflow".
+name: Build DeskPod APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    env:
+      NDK_VERSION: r23b
+      BUILD_HOST: arm64-v8a            # most modern phones. Use armeabi-v7a for old 32-bit phones.
+      BUILD_GUEST: x86_64-softmmu      # runs normal PC operating systems (Windows, Linux)
+      USE_QEMU_VERSION: "5.1.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make autoconf automake git python3 python-is-python3 binutils \
+            libtool-bin pkg-config flex bison gettext texinfo rsync unzip xz-utils curl patch \
+            gtk-doc-tools xsltproc
+
+      - name: Make sure gtkdocize exists (glib autogen needs it)
+        run: |
+          if ! command -v gtkdocize >/dev/null; then
+            printf '#!/bin/sh\necho "EXTRA_DIST =" > gtk-doc.make\nexit 0\n' | sudo tee /usr/local/bin/gtkdocize >/dev/null
+            sudo chmod +x /usr/local/bin/gtkdocize
+          fi
+          gtkdocize --version || true
+
+      - name: Install Android SDK parts
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-29" "build-tools;29.0.3"
+
+      - name: Install Android NDK r23b
+        run: |
+          curl -fL --retry 5 -o /tmp/ndk.zip https://dl.google.com/android/repository/android-ndk-${NDK_VERSION}-linux.zip
+          unzip -q /tmp/ndk.zip -d "$HOME"
+          echo "NDK_ROOT=$HOME/android-ndk-${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Download QEMU and libraries
+        working-directory: deskpod-android-lib/src/main/jni
+        run: |
+          get() { curl -fL --retry 5 -o "/tmp/$2" "$1"; }
+          get https://download.qemu.org/qemu-5.1.0.tar.xz qemu.tar.xz
+          get https://download.gnome.org/sources/glib/2.56/glib-2.56.1.tar.xz glib.tar.xz
+          get https://github.com/libffi/libffi/releases/download/v3.3/libffi-3.3.tar.gz libffi.tar.gz
+          get https://www.cairographics.org/releases/pixman-0.40.0.tar.gz pixman.tar.gz
+          get https://www.libsdl.org/release/SDL2-2.0.8.tar.gz sdl2.tar.gz
+          tar -xJf /tmp/qemu.tar.xz   && mv qemu-5.1.0 qemu
+          tar -xJf /tmp/glib.tar.xz   && mv glib-2.56.1 glib
+          tar -xzf /tmp/libffi.tar.gz && mv libffi-3.3 libffi
+          tar -xzf /tmp/pixman.tar.gz && mv pixman-0.40.0 pixman
+          tar -xzf /tmp/sdl2.tar.gz   && mv SDL2-2.0.8 SDL2
+
+      - name: Apply DeskPod patches
+        working-directory: deskpod-android-lib/src/main/jni
+        run: |
+          (cd qemu && patch -p1 < ../patches/qemu-5.1.0.patch)
+          (cd glib && patch -p1 < ../patches/glib-2.56.1.patch)
+          (cd SDL2 && patch -p1 < ../patches/sdl2-2.0.8.patch)
+
+      - name: Compile QEMU for Android (slow, 30-90 min)
+        working-directory: deskpod-android-lib/src/main/jni
+        run: |
+          export BUILD_THREADS=4
+          make deskpod
+
+      - name: Add DeskPod font and system icons
+        run: |
+          sudo apt-get install -y fonts-ibm-plex
+          out=deskpod-android-lib/src/main/res/font; mkdir -p $out
+          for p in Regular:regular SemiBold:semibold; do
+            f=$(find /usr/share/fonts -name "IBMPlexSans-${p%:*}.[ot]tf" | head -1)
+            test -n "$f" || { echo "IBM Plex ${p%:*} not found"; exit 1; }
+            cp "$f" "$out/ibm_plex_${p#*:}.${f##*.}"
+          done
+
+      - name: Download real OS logos (Simple Icons) and put each on a light tile
+        run: |
+          sudo apt-get install -y librsvg2-bin imagemagick >/dev/null
+          mkdir -p /tmp/logos dl-icons
+          # key:brand colour:Simple Icons names to try, first that works wins
+          while IFS=: read -r key color slugs; do
+            ok=0
+            for slug in $slugs; do
+              for ver in simple-icons@v9 simple-icons@latest; do
+                if curl -fsL --retry 2 -o /tmp/logos/$key.svg "https://cdn.jsdelivr.net/npm/$ver/icons/$slug.svg"; then ok=1; break 2; fi
+              done
+            done
+            if [ $ok = 1 ]; then
+              sed -i "s/<svg /<svg fill=\"#$color\" /" /tmp/logos/$key.svg
+              rsvg-convert -w 120 -h 120 -a /tmp/logos/$key.svg -o /tmp/logos/$key-fg.png || { echo "skip $key"; continue; }
+              convert -size 192x192 xc:none -fill '#F2F4F8' -draw 'roundrectangle 0,0 191,191 40,40' /tmp/logos/tile.png
+              convert /tmp/logos/tile.png /tmp/logos/$key-fg.png -gravity center -composite dl-icons/os_$key.png
+              echo "real logo: $key ($slug)"
+            else
+              echo "no download for $key, keeping the drawn logo"
+            fi
+          done <<'LIST'
+          win11:0078D4:windows11 windows
+          win10:0078D4:windows10 windows
+          win7:1E73C8:windows7
+          winxp:2D8CE0:windowsxp
+          ubuntu:E95420:ubuntu
+          lubuntu:0068C8:lubuntu
+          mint:87CF3E:linuxmint
+          debian:D70A53:debian
+          fedora:51A2DA:fedora
+          arch:1793D1:archlinux
+          alpine:0D597F:alpinelinux
+          puppy:7A5230:puppylinux
+          tinycore:4B5563:tinycorelinux
+          antix:4A5568:antix
+          LIST
+          # a PNG you put in icons/ always wins over the download
+          cp -f icons/os_*.png dl-icons/ 2>/dev/null || true
+
+      - name: Use the real logos (downloaded, or your own from icons/)
+        run: |
+          res=deskpod-android-lib/src/main/res
+          mkdir -p $res/drawable-nodpi
+          for f in dl-icons/os_*.png; do
+            [ -e "$f" ] || continue
+            n=$(basename "$f" .png)
+            rm -f "$res/drawable/$n.xml"      # the drawn version, so the PNG is used on every phone
+            cp "$f" "$res/drawable-nodpi/$n.png"
+            echo "official logo: $n"
+          done
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "7.0.2"
+
+      - name: Build the APK
+        run: gradle :deskpod-android-x86:assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeskPod-apk
+          path: deskpod-android-x86/build/outputs/apk/debug/*.apk

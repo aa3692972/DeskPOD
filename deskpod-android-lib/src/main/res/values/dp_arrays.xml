@@ -1,0 +1,1 @@
+<resources><string-array name="dp_cpus"><item>64-bit (qemu64)</item><item>32-bit (qemu32)</item></string-array><string-array name="dp_boots"><item>Installer ISO</item><item>Hard disk</item></string-array></resources>

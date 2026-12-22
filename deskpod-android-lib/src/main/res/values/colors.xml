@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="colorPrimary">#E8EBF0</color>
+<color name="colorPrimaryDark">#E8EBF0</color>
+<color name="colorAccent">#1D4ED8</color>
+<color name="dpAccent2">#1D4ED8</color>
+<color name="dpBackground">#E8EBF0</color>
+<color name="dpSurface">#FFFFFF</color>
+<color name="dpSurfaceHigh">#E8EBF0</color>
+<color name="dpStroke">#D3D8E2</color>
+<color name="dpTextPrimary">#13203F</color>
+<color name="dpTextMuted">#54607A</color>
+<color name="dpOnAccent">#FFFFFF</color>
+<color name="dpAccentSoft">#DCE5FB</color>
+<color name="dpAccentPressed">#163DAA</color>
+<color name="dpAccent2Pressed">#163DAA</color>
+<color name="dpDisabled">#9AA3B8</color>
+<color name="dpDanger">#B91C1C</color>
+<color name="dpDangerSoft">#FBE4E4</color>
+<color name="dpChipGreenBg">#DDF3E6</color>
+<color name="dpChipGreenText">#14663A</color>
+<color name="dpChipPurpleText">#5B3FB8</color>
+<color name="dpChipAmberBg">#FBEFD5</color>
+<color name="dpChipAmberText">#8A5A00</color>
+<color name="dpBlack">#000000</color>
+<color name="dpPreview">#0A1020</color>
+</resources>

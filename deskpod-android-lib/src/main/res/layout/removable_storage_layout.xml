@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<LinearLayout android:id="@+id/removablestoragesectionl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.DeskPod.Card" android:layout_marginTop="12dp" xmlns:android="http://schemas.android.com/apk/res/android">
+ <LinearLayout android:id="@+id/removablestorageheaderl" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+  <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+  <TextView android:id="@+id/removableStoragesectionStr" android:text="Boot disc (ISO file)" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Card"/>
+  <TextView android:id="@+id/removablesectionsummaryStr" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Caption"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/removableStoragesectionDetails" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:id="@+id/cdromimgl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <CheckBox android:id="@+id/cdromimgcheck" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   <ImageView android:id="@+id/cdromoptions" android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/cdromimgstr" android:text="Boot disc (ISO): " android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+   <Spinner android:id="@+id/cdromimgval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/floppyimgl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <CheckBox android:id="@+id/floppyimgcheck" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/floppyimgstr" android:text="Drive A: " android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+   <Spinner android:id="@+id/floppyimgval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/floppybimgl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <CheckBox android:id="@+id/floppybimgcheck" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/floppybimgstr" android:text="Drive B: " android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+   <Spinner android:id="@+id/floppybimgval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/sdcardimgl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <CheckBox android:id="@+id/sdcardimgcheck" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Widget.DeskPod.CheckBox"/>
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/sdcardimgstr" android:text="SD Card: " android:layout_width="0dp" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body" android:layout_weight="1"/>
+   <Spinner android:id="@+id/sdcardimgval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+ </LinearLayout>
+</LinearLayout>
