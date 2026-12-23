@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<LinearLayout android:id="@+id/networksectionl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.DeskPod.Card" android:layout_marginTop="12dp" xmlns:android="http://schemas.android.com/apk/res/android">
+ <LinearLayout android:id="@+id/networkheaderl" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+  <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+  <TextView android:id="@+id/networksectionStr" android:text="Internet" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Card"/>
+  <TextView android:id="@+id/networksectionsummaryStr" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Caption"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/networksectionDetails" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:id="@+id/netcfgl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/netcfgStr" android:text="Network: " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/netcfgval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/netDeviceslm" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/netDevicesStr" android:text="Network Card: " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/netDevicesVal" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/dnsl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/dnsStr" android:text="DNS Server: " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <EditText android:id="@+id/dnsval" android:text="8.8.8.8" android:inputType="textFilter|textNoSuggestions" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/hostfwdl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <TextView android:id="@+id/hostfwdStr" android:text="Host Forward: " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <EditText android:id="@+id/hostfwdval" android:inputType="textFilter|textNoSuggestions" android:hint="tcp:hostport1:guestport1,udp:hostport2:questport2,..." android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+ </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<LinearLayout android:id="@+id/userInterfaceSectionl" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.DeskPod.Card" android:layout_marginTop="12dp" xmlns:android="http://schemas.android.com/apk/res/android">
+ <LinearLayout android:id="@+id/userinterfaceheaderl" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+  <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+  <TextView android:id="@+id/userInterfaceSectionStr" android:text="Mouse control" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Card"/>
+  <TextView android:id="@+id/uisectionsummaryStr" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Caption"/>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/userInterfaceDetails" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:id="@+id/uil" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/uiStr" android:text="Display " android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/uival" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/keyboard" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/keyboardstr" android:text="Keyboard" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/keyboardval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/mouse" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+   <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="12dp" android:src="@drawable/ic_settings"/>
+   <TextView android:id="@+id/mousestr" android:text="Mouse type" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Body"/>
+   <Spinner android:id="@+id/mouseval" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+ </LinearLayout>
+</LinearLayout>

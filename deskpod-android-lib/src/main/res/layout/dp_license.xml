@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true" android:padding="@dimen/dp_screen" android:background="@color/dpBackground">
+<TextView android:id="@+id/dp_license_title" style="@style/Text.DeskPod.Title" android:fontFamily="@font/ibm_plex_semibold" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_gap"/>
+<ScrollView style="@style/Widget.DeskPod.Card" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<TextView android:id="@+id/dp_license_body" style="@style/Text.DeskPod.Caption" android:textIsSelectable="true" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</ScrollView>
+<Button android:id="@+id/dp_license_accept" style="@style/Widget.DeskPod.Button" android:text="@string/IAcknowledge" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_gap"/>
+</LinearLayout>
