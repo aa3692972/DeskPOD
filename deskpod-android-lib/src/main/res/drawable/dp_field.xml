@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android"><item android:state_focused="true"><shape><solid android:color="@color/dpSurface"/><corners android:radius="@dimen/dp_radius_button"/><stroke android:width="2dp" android:color="@color/colorAccent"/></shape></item><item><shape><solid android:color="@color/dpSurface"/><corners android:radius="@dimen/dp_radius_button"/></shape></item></selector>

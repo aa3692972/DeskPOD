@@ -1,9 +1,0 @@
-<?xml version="1.0" ?>
-<RelativeLayout android:id="@+id/controls_layout" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" xmlns:android="http://schemas.android.com/apk/res/android">
- <LinearLayout android:id="@+id/controlm" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-  <ImageButton android:id="@+id/startvm" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-  <ImageButton android:id="@+id/pausevm" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-  <ImageButton android:id="@+id/stopvm" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-  <ImageButton android:id="@+id/restartvm" android:layout_width="match_parent" android:layout_height="wrap_content"/>
- </LinearLayout>
-</RelativeLayout>

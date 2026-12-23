@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33000000"><item><selector><item android:state_enabled="false"><shape><solid android:color="@color/dpDisabled"/><corners android:radius="@dimen/dp_radius_button"/></shape></item><item><shape><solid android:color="@color/dpSurfaceHigh"/><corners android:radius="@dimen/dp_radius_button"/></shape></item></selector></item></ripple>

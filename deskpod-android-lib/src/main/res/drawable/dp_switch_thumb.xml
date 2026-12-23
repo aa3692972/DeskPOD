@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="3dp"><shape android:shape="oval"><size android:width="26dp" android:height="26dp"/><solid android:color="@color/dpSurface"/></shape></inset>

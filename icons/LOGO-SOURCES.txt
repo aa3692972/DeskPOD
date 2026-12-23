@@ -1,5 +1,0 @@
-Logo sources (artwork of the real brand marks; the marks themselves belong to their owners and are used only to label the system):
-- Debian, Arch Linux, Alpine Linux, Lubuntu: Simple Icons (CC0 1.0), simpleicons.org
-- Ubuntu, Fedora, Windows (10 flag): Font Awesome Free brand icons, fontawesome.com/license/free
-- Windows 11 and Windows XP: Simple Icons (CC0). Windows 10 and 8: Font Awesome flag. Windows 7 and Vista: drawn here (waving flag in a blue orb)
-- Linux Mint, Puppy, Tiny Core, antiX: drawn here; the GitHub build replaces Mint/Lubuntu/etc. with the Simple Icons version when it can download it

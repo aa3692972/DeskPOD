@@ -1,4 +1,0 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="12dp">
-<TextView android:id="@+id/LINK_ICON" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:textColor="#FFFFFF"/>
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingLeft="12dp"><TextView android:id="@+id/LINK_NAME" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Card"/><TextView android:id="@+id/LINK_DESCR" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Text.DeskPod.Caption"/></LinearLayout>
-</LinearLayout>

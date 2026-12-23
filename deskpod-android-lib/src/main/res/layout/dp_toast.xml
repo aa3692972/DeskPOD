@@ -1,1 +1,0 @@
-<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/dp_preview" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="14dp" android:paddingBottom="14dp" android:textColor="@color/dpOnAccent" android:textSize="@dimen/dp_text_body"/>
